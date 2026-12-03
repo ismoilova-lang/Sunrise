@@ -27,3 +27,37 @@ global.fetch = jest.fn(async () => ({
   ok: true,
   json: async () => ({}),
 }));
+
+jest.mock('react-native-udp', () => ({
+  createSocket: () => ({
+    bind: () => undefined,
+    close: () => undefined,
+    send: () => undefined,
+    on: () => undefined,
+    setBroadcast: () => undefined,
+    addMembership: () => undefined,
+  }),
+}));
+
+jest.mock('react-native-tcp-socket', () => ({
+  createServer: () => ({
+    listen: () => undefined,
+    close: () => undefined,
+    on: () => undefined,
+  }),
+  createConnection: () => ({
+    write: () => true,
+    end: () => undefined,
+    destroy: () => undefined,
+    on: () => undefined,
+  }),
+}));
+
+jest.mock('@react-native-community/netinfo', () => ({
+  addEventListener: () => () => undefined,
+  fetch: async () => ({
+    type: 'wifi',
+    isConnected: true,
+    details: {ssid: 'Home', ipAddress: '192.168.1.8', subnet: '255.255.255.0'},
+  }),
+}));

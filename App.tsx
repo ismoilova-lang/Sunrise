@@ -1,10 +1,10 @@
-import {SafeAreaProvider} from 'react-native-safe-area-context';
-import {WeatherScreen} from './src/screens/WeatherScreen';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { ChatApp } from './src/chat/ChatApp';
 
 function App() {
   return (
     <SafeAreaProvider>
-      <WeatherScreen />
+      <ChatApp />
     </SafeAreaProvider>
   );
 }
